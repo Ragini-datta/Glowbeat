@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<!-- saved from url=(0042)file:///C:/Users/dell/Downloads/rashi.html -->
+<html lang="en" style="--c1: #00f0ff; --c2: #ff00aa; --c3: #a855f7; --c4: #a3e635; --bg-radial-1: rgba(0, 240, 255, 0.15); --bg-radial-2: rgba(255, 0, 170, 0.15);"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlowBeat — Mini Neon Synth &amp; Beat Studio</title>
+  <style>
+    :root {
+      --bg-base: #0b0f19;
+      --bg-radial-1: rgba(0, 240, 255, 0.14);
+      --bg-radial-2: rgba(255, 0, 170, 0.14);
+      --glass-bg: rgba(20, 27, 45, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+
+      /* Dynamic Vibe Accents */
+      --c1: #00f0ff; /* Cyan */
+      --c2: #ff00aa; /* Magenta */
+      --c3: #a855f7; /* Electric Purple */
+      --c4: #a3e635; /* Lime */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 15%, var(--bg-radial-1), transparent 45%),
+        radial-gradient(circle at 85% 85%, var(--bg-radial-2), transparent 45%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 14px;
+      transition: background-image 0.5s ease;
+    }
+
+    .studio {
+      width: 100%;
+      max-width: 860px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--c1);
+      box-shadow: 0 0 14px var(--c1), 0 0 28px var(--c1);
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+
+    .brand h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .vibe-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 5px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    /* Visualizer */
+    .visualizer-wrap {
+      position: relative;
+      width: 100%;
+      height: 110px;
+      border-radius: 16px;
+      background: rgba(8, 11, 20, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    #visualizer {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Controls Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(12, 17, 30, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-loop.active {
+      background: rgba(0, 240, 255, 0.18);
+      border-color: var(--c1);
+      color: #fff;
+      box-shadow: 0 0 18px color-mix(in srgb, var(--c1) 45%, transparent);
+    }
+
+    .btn-vibe {
+      border-color: color-mix(in srgb, var(--c2) 55%, transparent);
+    }
+
+    .btn-vibe:hover {
+      box-shadow: 0 0 16px color-mix(in srgb, var(--c2) 40%, transparent);
+    }
+
+    .btn-mute.muted {
+      border-color: #f43f5e;
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.15);
+    }
+
+    .slider-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 96px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--c1);
+      box-shadow: 0 0 10px var(--c1);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    /* Step Indicator Strip */
+    .step-strip {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      gap: 5px;
+      padding: 0 4px;
+    }
+
+    .step-dot {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      transition: background 0.1s, box-shadow 0.1s;
+    }
+
+    .step-dot.beat-mark {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .step-dot.current {
+      background: var(--c1);
+      box-shadow: 0 0 10px var(--c1);
+    }
+
+    /* 4x2 Pad Grid */
+    .pad-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .pad {
+      position: relative;
+      aspect-ratio: 1.15 / 1;
+      border-radius: 20px;
+      background: rgba(15, 22, 38, 0.82);
+      border: 1.5px solid color-mix(in srgb, var(--pad-color) 40%, rgba(255,255,255,0.08));
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.4),
+        inset 0 0 18px color-mix(in srgb, var(--pad-color) 10%, transparent);
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 16px;
+      transition: transform 0.09s ease, box-shadow 0.12s ease, border-color 0.15s ease, background 0.12s ease;
+    }
+
+    .pad:hover {
+      border-color: color-mix(in srgb, var(--pad-color) 75%, white);
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.45),
+        0 0 16px color-mix(in srgb, var(--pad-color) 28%, transparent);
+    }
+
+    .pad.active {
+      transform: scale(0.95);
+      background: color-mix(in srgb, var(--pad-color) 28%, #0f172a);
+      border-color: var(--pad-color);
+      box-shadow:
+        0 0 28px color-mix(in srgb, var(--pad-color) 75%, transparent),
+        inset 0 0 24px color-mix(in srgb, var(--pad-color) 55%, transparent);
+    }
+
+    .pad-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .pad-key {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--pad-color);
+      text-shadow: 0 0 8px color-mix(in srgb, var(--pad-color) 70%, transparent);
+    }
+
+    .pad-type {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .pad-label {
+      pointer-events: none;
+      text-align: left;
+    }
+
+    .pad-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .pad-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Ripple Effect */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0);
+      background: radial-gradient(circle, color-mix(in srgb, var(--pad-color) 65%, white), transparent 70%);
+      animation: rippleAnim 0.55s ease-out forwards;
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: translate(-50%, -50%) scale(2.8);
+        opacity: 0;
+      }
+    }
+
+    /* Particle Burst */
+    .particle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: var(--pad-color);
+      box-shadow: 0 0 10px var(--pad-color);
+      animation: particleAnim 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes particleAnim {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+      }
+    }
+
+    .footer-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer-hint kbd {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: inherit;
+      color: var(--text-main);
+      font-size: 0.74rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .studio {
+        padding: 16px;
+        gap: 14px;
+      }
+      .pad-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .pad {
+        aspect-ratio: 1.35 / 1;
+        padding: 12px;
+      }
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .control-group {
+        justify-content: space-between;
+      }
+      .visualizer-wrap {
+        height: 85px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="studio">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>GlowBeat</h1>
+      </div>
+      <div class="vibe-badge" id="vibeBadge">Vibe: Cyber Neon • C Minor</div>
+    </header>
+
+    <div class="visualizer-wrap">
+      <canvas id="visualizer" width="1214" height="163"></canvas>
+    </div>
+
+    <section class="controls">
+      <div class="control-group">
+        <button class="btn btn-loop" id="loopBtn">▶ Auto-Loop</button>
+        <div class="slider-box">
+          <span>BPM</span>
+          <input type="range" id="bpmSlider" min="80" max="160" value="118">
+          <span id="bpmValue">118</span>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <button class="btn btn-vibe" id="vibeBtn">✨ Random Vibe</button>
+        <button class="btn" id="clearBtn">✕ Clear</button>
+      </div>
+
+      <div class="control-group">
+        <button class="btn btn-mute" id="muteBtn">🔊 Sound</button>
+        <div class="slider-box">
+          <input type="range" id="volSlider" min="0" max="1" step="0.01" value="0.75">
+        </div>
+      </div>
+    </section>
+
+    <div class="step-strip" id="stepStrip"><div class="step-dot beat-mark" id="step-0"></div><div class="step-dot" id="step-1"></div><div class="step-dot" id="step-2"></div><div class="step-dot" id="step-3"></div><div class="step-dot beat-mark" id="step-4"></div><div class="step-dot" id="step-5"></div><div class="step-dot" id="step-6"></div><div class="step-dot" id="step-7"></div><div class="step-dot beat-mark" id="step-8"></div><div class="step-dot" id="step-9"></div><div class="step-dot" id="step-10"></div><div class="step-dot" id="step-11"></div><div class="step-dot beat-mark" id="step-12"></div><div class="step-dot" id="step-13"></div><div class="step-dot" id="step-14"></div><div class="step-dot" id="step-15"></div></div>
+
+    <section class="pad-grid" id="padGrid"><button class="pad" data-id="kick" style="--pad-color: #00f0ff;">
+          <div class="pad-top">
+            <span class="pad-key">Q</span>
+            <span class="pad-type">Drum</span>
+          </div>
+          <div class="pad-label">
+            <div class="pad-name" id="name-kick">Kick</div>
+            <div class="pad-sub" id="sub-kick">Percussion</div>
+          </div>
+        </button><button class="pad" data-id="snare" style="--pad-color: #ff00aa;">
+          <div class="pad-top">
+            <span class="pad-key">W</span>
+            <span class="pad-type">Drum</span>
+          </div>
+          <div class="pad-label">
+            <div class="pad-name" id="name-snare">Snare</div>
+            <div class="pad-sub" id="sub-snare">Percussion</div>
+          </div>
+        </button><button class="pad" data-id="hihat" style="--pad-color: #a855f7;">
+          <div class="pad-top">
+            <span class="pad-key">E</span>
+            <span class="pad-type">Drum</span>
+          </div>
+          <div class="pad-label">
+            <div class="pad-name" id="name-hihat">Hi-Hat</div>
+            <div class="pad-sub" id="sub-hihat">Percussion</div>
+          </div>
+        </button><button class="pad" data-id="clap" style="--pad-color: #a3e635;">
+          <div class="pad-top">
+            <span class="pad-key">R</span>
+            <span class="pad-type">Drum</span>
+          </div>
+          <div class="pad-label">
+            <div class="pad-name" id="name-clap">Clap</div>
+            <div class="pad-sub" id="sub-clap">Percussion</div>
+          </div>
+        </button><button class="pad" data-id="s0" style="--pad-color: #00f0ff;">
+          <div class="pad-top">
+            <span class="pad-key">A</span>
+            <span class="pad-type">Synth</span>
+          </div>
+          <div class="pad-label">
+            <div class="pad-name" id="name-s0">Sub Bass C</div>
+            <div class="pad-sub" id="sub-s0">Neon Synth</div>
+          </div>
+        </button><button class="pad" data-id="s1" style="--pad-color: #ff00aa;">
+          <div class="pad-top">
+            <span class="pad-key">S</span>
+            <span class="pad-type">Synth</span>
+          </div>
+          <div class="pad-label">
+            <div class="pad-name" id="name-s1">Dream Cm7</div>
+            <div class="pad-sub" id="sub-s1">Neon Synth</div>
+          </div>
+        </button><button class="pad" data-id="s2" style="--pad-color: #a855f7;">
+          <div class="pad-top">
+            <span class="pad-key">D</span>
+            <span class="pad-type">Synth</span>
+          </div>
+          <div class="pad-label">
+            <div class="pad-name" id="name-s2">Neon AbMaj7</div>
+            <div class="pad-sub" id="sub-s2">Neon Synth</div>
+          </div>
+        </button><button class="pad" data-id="s3" style="--pad-color: #a3e635;">
+          <div class="pad-top">
+            <span class="pad-key">F</span>
+            <span class="pad-type">Synth</span>
+          </div>
+          <div class="pad-label">
+            <div class="pad-name" id="name-s3">Glow Bb6</div>
+            <div class="pad-sub" id="sub-s3">Neon Synth</div>
+          </div>
+        </button></section>
+
+    <p class="footer-hint">
+      Tap pads or use keys <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> (Drums) &amp;
+      <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> (Synth) • Press <kbd>Space</kbd> to toggle Auto-Loop
+    </p>
+  </main>
+
+  <script>
+    // --- Themes & Musical Scales ---
+    const VIBES = [
+      {
+        name: "Cyber Neon",
+        scaleName: "C Minor",
+        colors: ["#00f0ff", "#ff00aa", "#a855f7", "#a3e635"],
+        bg1: "rgba(0, 240, 255, 0.15)",
+        bg2: "rgba(255, 0, 170, 0.15)",
+        chords: [
+          { name: "Sub Bass C", notes: [65.41, 130.81] },
+          { name: "Dream Cm7", notes: [261.63, 311.13, 392.00, 466.16] },
+          { name: "Neon AbMaj7", notes: [207.65, 261.63, 311.13, 392.00] },
+          { name: "Glow Bb6", notes: [233.08, 293.66, 349.23, 392.00] }
+        ]
+      },
+      {
+        name: "Synthwave Sunset",
+        scaleName: "A Minor",
+        colors: ["#ff4d8d", "#ff9e00", "#7b2cbf", "#00f5d4"],
+        bg1: "rgba(255, 77, 141, 0.16)",
+        bg2: "rgba(255, 158, 0, 0.14)",
+        chords: [
+          { name: "Pulse Bass A", notes: [55.00, 110.00] },
+          { name: "Sunset Am9", notes: [220.00, 261.63, 329.63, 493.88] },
+          { name: "Horizon FMaj7", notes: [174.61, 220.00, 261.63, 329.63] },
+          { name: "Retro G6", notes: [196.00, 246.94, 293.66, 329.63] }
+        ]
+      },
+      {
+        name: "Acid Matrix",
+        scaleName: "D Dorian",
+        colors: ["#39ff14", "#00e5ff", "#facc15", "#e879f9"],
+        bg1: "rgba(57, 255, 20, 0.13)",
+        bg2: "rgba(0, 229, 255, 0.14)",
+        chords: [
+          { name: "Acid Bass D", notes: [73.42, 146.83] },
+          { name: "Matrix Dm9", notes: [293.66, 349.23, 440.00, 523.25] },
+          { name: "Pulse G7", notes: [196.00, 246.94, 293.66, 349.23] },
+          { name: "Laser CMaj7", notes: [261.63, 329.63, 392.00, 493.88] }
+        ]
+      },
+      {
+        name: "Midnight Tokyo",
+        scaleName: "F# Minor",
+        colors: ["#38bdf8", "#f43f5e", "#c084fc", "#2dd4bf"],
+        bg1: "rgba(56, 189, 248, 0.15)",
+        bg2: "rgba(244, 63, 94, 0.15)",
+        chords: [
+          { name: "Deep Bass F#", notes: [92.50, 185.00] },
+          { name: "Shibuya F#m7", notes: [185.00, 220.00, 277.18, 329.63] },
+          { name: "Rain DMaj7", notes: [146.83, 185.00, 220.00, 277.18] },
+          { name: "Drift EMaj9", notes: [164.81, 207.65, 246.94, 369.99] }
+        ]
+      }
+    ];
+
+    let currentVibeIndex = 0;
+
+    // --- Pad Definitions ---
+    const PADS = [
+      { id: "kick",  key: "Q", name: "Kick",   type: "Drum",  colorIdx: 0 },
+      { id: "snare", key: "W", name: "Snare",  type: "Drum",  colorIdx: 1 },
+      { id: "hihat", key: "E", name: "Hi-Hat", type: "Drum",  colorIdx: 2 },
+      { id: "clap",  key: "R", name: "Clap",   type: "Drum",  colorIdx: 3 },
+      { id: "s0",    key: "A", name: "Bass",   type: "Synth", colorIdx: 0, chordIdx: 0 },
+      { id: "s1",    key: "S", name: "Chord 1",type: "Synth", colorIdx: 1, chordIdx: 1 },
+      { id: "s2",    key: "D", name: "Chord 2",type: "Synth", colorIdx: 2, chordIdx: 2 },
+      { id: "s3",    key: "F", name: "Chord 3",type: "Synth", colorIdx: 3, chordIdx: 3 }
+    ];
+
+    // --- Web Audio Engine ---
+    let audioCtx = null;
+    let masterGain = null;
+    let analyser = null;
+    let isMuted = false;
+    let volume = 0.75;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = isMuted ? 0 : volume;
+
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        analyser.smoothingTimeConstant = 0.82;
+
+        masterGain.connect(analyser);
+        analyser.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function createNoiseBuffer() {
+      const bufferSize = audioCtx.sampleRate * 0.5;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = Math.random() * 2 - 1;
+      }
+      return buffer;
+    }
+
+    let noiseBuffer = null;
+
+    function playKick(time) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(155, time);
+      osc.frequency.exponentialRampToValueAtTime(38, time + 0.14);
+
+      gain.gain.setValueAtTime(1.0, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.32);
+
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(time);
+      osc.stop(time + 0.34);
+    }
+
+    function playSnare(time) {
+      if (!noiseBuffer) noiseBuffer = createNoiseBuffer();
+
+      // Noise snap
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "highpass";
+      filter.frequency.value = 1000;
+
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(0.65, time);
+      noiseGain.gain.exponentialRampToValueAtTime(0.01, time + 0.18);
+
+      noise.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(masterGain);
+      noise.start(time);
+      noise.stop(time + 0.2);
+
+      // Body tone
+      const osc = audioCtx.createOscillator();
+      const oscGain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(190, time);
+      osc.frequency.exponentialRampToValueAtTime(95, time + 0.08);
+      oscGain.gain.setValueAtTime(0.5, time);
+      oscGain.gain.exponentialRampToValueAtTime(0.01, time + 0.12);
+
+      osc.connect(oscGain);
+      oscGain.connect(masterGain);
+      osc.start(time);
+      osc.stop(time + 0.14);
+    }
+
+    function playHiHat(time) {
+      if (!noiseBuffer) noiseBuffer = createNoiseBuffer();
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "highpass";
+      filter.frequency.value = 7200;
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.35, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.065);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+      noise.start(time);
+      noise.stop(time + 0.08);
+    }
+
+    function playClap(time) {
+      if (!noiseBuffer) noiseBuffer = createNoiseBuffer();
+      const delays = [0, 0.012, 0.024];
+      delays.forEach((d, idx) => {
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = 1400;
+        filter.Q.value = 1.6;
+
+        const gain = audioCtx.createGain();
+        const peak = idx === 2 ? 0.55 : 0.35;
+        const dur = idx === 2 ? 0.18 : 0.03;
+        gain.gain.setValueAtTime(peak, time + d);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + d + dur);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+        noise.start(time + d);
+        noise.stop(time + d + dur + 0.02);
+      });
+    }
+
+    function playSynthChord(chordIdx, time) {
+      const vibe = VIBES[currentVibeIndex];
+      const chord = vibe.chords[chordIdx];
+      const isBass = chordIdx === 0;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(isBass ? 420 : 2200, time);
+      filter.frequency.exponentialRampToValueAtTime(isBass ? 140 : 650, time + (isBass ? 0.45 : 0.75));
+      filter.Q.value = 2.5;
+
+      const chordGain = audioCtx.createGain();
+      chordGain.gain.setValueAtTime(0.001, time);
+      chordGain.gain.linearRampToValueAtTime(isBass ? 0.42 : 0.24, time + 0.02);
+      chordGain.gain.exponentialRampToValueAtTime(0.001, time + (isBass ? 0.48 : 0.85));
+
+      filter.connect(chordGain);
+      chordGain.connect(masterGain);
+
+      chord.notes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        osc.type = isBass ? "sawtooth" : (i % 2 === 0 ? "triangle" : "sawtooth");
+        osc.frequency.setValueAtTime(freq, time);
+        // Subtle detune for dreamy width
+        osc.detune.setValueAtTime((i - 1.5) * 6, time);
+        osc.connect(filter);
+        osc.start(time);
+        osc.stop(time + (isBass ? 0.5 : 0.9));
+      });
+    }
+
+    function triggerSound(padId) {
+      initAudio();
+      const now = audioCtx.currentTime;
+      switch (padId) {
+        case "kick":  playKick(now); break;
+        case "snare": playSnare(now); break;
+        case "hihat": playHiHat(now); break;
+        case "clap":  playClap(now); break;
+        case "s0":    playSynthChord(0, now); break;
+        case "s1":    playSynthChord(1, now); break;
+        case "s2":    playSynthChord(2, now); break;
+        case "s3":    playSynthChord(3, now); break;
+      }
+    }
+
+    // --- UI Rendering & Visual FX ---
+    const padGrid = document.getElementById("padGrid");
+    const stepStrip = document.getElementById("stepStrip");
+    const vibeBadge = document.getElementById("vibeBadge");
+    const padElements = {};
+
+    function buildUI() {
+      // Build 16 step indicators
+      for (let i = 0; i < 16; i++) {
+        const dot = document.createElement("div");
+        dot.className = "step-dot" + (i % 4 === 0 ? " beat-mark" : "");
+        dot.id = `step-${i}`;
+        stepStrip.appendChild(dot);
+      }
+
+      // Build 8 pads
+      PADS.forEach((pad) => {
+        const el = document.createElement("button");
+        el.className = "pad";
+        el.dataset.id = pad.id;
+        el.innerHTML = `
+          <div class="pad-top">
+            <span class="pad-key">${pad.key}</span>
+            <span class="pad-type">${pad.type}</span>
+          </div>
+          <div class="pad-label">
+            <div class="pad-name" id="name-${pad.id}">${pad.name}</div>
+            <div class="pad-sub" id="sub-${pad.id}">${pad.type === "Drum" ? "Percussion" : "Neon Synth"}</div>
+          </div>
+        `;
+
+        el.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          const rect = el.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          activatePad(pad.id, x, y);
+        });
+
+        padGrid.appendChild(el);
+        padElements[pad.id] = el;
+      });
+
+      applyVibe(currentVibeIndex);
+    }
+
+    function applyVibe(index) {
+      const vibe = VIBES[index];
+      const root = document.documentElement;
+      root.style.setProperty("--c1", vibe.colors[0]);
+      root.style.setProperty("--c2", vibe.colors[1]);
+      root.style.setProperty("--c3", vibe.colors[2]);
+      root.style.setProperty("--c4", vibe.colors[3]);
+      root.style.setProperty("--bg-radial-1", vibe.bg1);
+      root.style.setProperty("--bg-radial-2", vibe.bg2);
+
+      vibeBadge.textContent = `Vibe: ${vibe.name} • ${vibe.scaleName}`;
+
+      PADS.forEach((pad) => {
+        const el = padElements[pad.id];
+        el.style.setProperty("--pad-color", vibe.colors[pad.colorIdx]);
+        if (pad.type === "Synth") {
+          document.getElementById(`name-${pad.id}`).textContent = vibe.chords[pad.chordIdx].name;
+        }
+      });
+    }
+
+    function spawnFX(el, x, y) {
+      const rect = el.getBoundingClientRect();
+      const cx = x ?? rect.width / 2;
+      const cy = y ?? rect.height / 2;
+
+      // Ripple
+      const ripple = document.createElement("span");
+      ripple.className = "ripple";
+      ripple.style.left = `${cx}px`;
+      ripple.style.top = `${cy}px`;
+      ripple.style.width = `${Math.max(rect.width, rect.height) * 0.7}px`;
+      ripple.style.height = ripple.style.width;
+      el.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 560);
+
+      // Particle burst
+      for (let i = 0; i < 8; i++) {
+        const p = document.createElement("span");
+        p.className = "particle";
+        const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.4;
+        const dist = 28 + Math.random() * 36;
+        p.style.left = `${cx}px`;
+        p.style.top = `${cy}px`;
+        p.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        p.style.setProperty("--ty", `${Math.sin(angle) * dist}px`);
+        el.appendChild(p);
+        setTimeout(() => p.remove(), 560);
+      }
+    }
+
+    function activatePad(padId, x, y) {
+      triggerSound(padId);
+      const el = padElements[padId];
+      if (!el) return;
+
+      el.classList.add("active");
+      spawnFX(el, x, y);
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("active"), 130);
+    }
+
+    // --- Keyboard Support ---
+    const keyMap = {};
+    PADS.forEach((p) => (keyMap[p.key.toLowerCase()] = p.id));
+
+    window.addEventListener("keydown", (e) => {
+      if (e.repeat) return;
+      const k = e.key.toLowerCase();
+      if (k === " ") {
+        e.preventDefault();
+        toggleLoop();
+        return;
+      }
+      if (keyMap[k]) {
+        activatePad(keyMap[k]);
+      }
+    });
+
+    // --- Auto-Loop / 16-Step Beat Sequencer ---
+    const DEFAULT_GROOVE = {
+      kick:  [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0],
+      snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+      hihat: [1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1],
+      clap:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      s0:    [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+      s1:    [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      s2:    [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      s3:    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+    };
+
+    let isLooping = false;
+    let currentStep = 0;
+    let loopTimer = null;
+    let bpm = 118;
+
+    const loopBtn = document.getElementById("loopBtn");
+    const bpmSlider = document.getElementById("bpmSlider");
+    const bpmValue = document.getElementById("bpmValue");
+    const vibeBtn = document.getElementById("vibeBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const muteBtn = document.getElementById("muteBtn");
+    const volSlider = document.getElementById("volSlider");
+
+    function updateStepVisual(step) {
+      document.querySelectorAll(".step-dot.current").forEach((d) => d.classList.remove("current"));
+      if (step >= 0) {
+        const dot = document.getElementById(`step-${step}`);
+        if (dot) dot.classList.add("current");
+      }
+    }
+
+    function runStep() {
+      updateStepVisual(currentStep);
+      Object.keys(DEFAULT_GROOVE).forEach((padId) => {
+        if (DEFAULT_GROOVE[padId][currentStep]) {
+          activatePad(padId);
+        }
+      });
+      currentStep = (currentStep + 1) % 16;
+    }
+
+    function startLoop() {
+      initAudio();
+      isLooping = true;
+      loopBtn.classList.add("active");
+      loopBtn.textContent = "⏸ Stop Loop";
+      const stepMs = (60 / bpm / 4) * 1000;
+      runStep();
+      loopTimer = setInterval(runStep, stepMs);
+    }
+
+    function stopLoop() {
+      isLooping = false;
+      clearInterval(loopTimer);
+      loopTimer = null;
+      currentStep = 0;
+      updateStepVisual(-1);
+      loopBtn.classList.remove("active");
+      loopBtn.textContent = "▶ Auto-Loop";
+    }
+
+    function toggleLoop() {
+      if (isLooping) stopLoop();
+      else startLoop();
+    }
+
+    loopBtn.addEventListener("click", toggleLoop);
+
+    bpmSlider.addEventListener("input", (e) => {
+      bpm = Number(e.target.value);
+      bpmValue.textContent = bpm;
+      if (isLooping) {
+        clearInterval(loopTimer);
+        const stepMs = (60 / bpm / 4) * 1000;
+        loopTimer = setInterval(runStep, stepMs);
+      }
+    });
+
+    vibeBtn.addEventListener("click", () => {
+      currentVibeIndex = (currentVibeIndex + 1) % VIBES.length;
+      applyVibe(currentVibeIndex);
+      // Play a quick preview chord
+      activatePad("s1");
+    });
+
+    clearBtn.addEventListener("click", () => {
+      stopLoop();
+      Object.values(padElements).forEach((el) => el.classList.remove("active"));
+    });
+
+    volSlider.addEventListener("input", (e) => {
+      volume = Number(e.target.value);
+      if (masterGain && !isMuted) {
+        masterGain.gain.setTargetAtTime(volume, audioCtx.currentTime, 0.02);
+      }
+    });
+
+    muteBtn.addEventListener("click", () => {
+      isMuted = !isMuted;
+      muteBtn.classList.toggle("muted", isMuted);
+      muteBtn.textContent = isMuted ? "🔇 Muted" : "🔊 Sound";
+      if (masterGain) {
+        masterGain.gain.setTargetAtTime(isMuted ? 0 : volume, audioCtx.currentTime, 0.02);
+      }
+    });
+
+    // --- Real-Time Canvas Visualizer ---
+    const canvas = document.getElementById("visualizer");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+
+    function drawVisualizer() {
+      requestAnimationFrame(drawVisualizer);
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const vibe = VIBES[currentVibeIndex];
+      const barCount = 48;
+      const gap = 4;
+      const barWidth = (w - gap * (barCount - 1)) / barCount;
+
+      if (!analyser) {
+        // Idle gentle pulse
+        const t = performance.now() * 0.0025;
+        for (let i = 0; i < barCount; i++) {
+          const idleH = 6 + Math.sin(t + i * 0.35) * 4;
+          ctx.fillStyle = "rgba(255, 255, 255, 0.12)";
+          ctx.beginPath();
+          ctx.roundRect(i * (barWidth + gap), h - idleH - 8, barWidth, idleH, 4);
+          ctx.fill();
+        }
+        return;
+      }
+
+      const dataArray = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteFrequencyData(dataArray);
+
+      const grad = ctx.createLinearGradient(0, 0, w, 0);
+      grad.addColorStop(0, vibe.colors[0]);
+      grad.addColorStop(0.5, vibe.colors[1]);
+      grad.addColorStop(1, vibe.colors[2]);
+
+      ctx.fillStyle = grad;
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = vibe.colors[0];
+
+      for (let i = 0; i < barCount; i++) {
+        const val = dataArray[i] / 255;
+        const barHeight = Math.max(4, val * (h - 18));
+        const x = i * (barWidth + gap);
+        const y = h - barHeight - 6;
+
+        ctx.beginPath();
+        ctx.roundRect(x, y, barWidth, barHeight, 4);
+        ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+    }
+
+    // Initialize
+    buildUI();
+    resizeCanvas();
+    drawVisualizer();
+  </script>
+
+</body></html>
